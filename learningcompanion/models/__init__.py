@@ -13,10 +13,12 @@ from .question import (
     FreeformQuestion,
     create_question_from_dict
 )
+from .quiz_manager import QuizManager
 
 __all__ = [
     "Question",
     "MCQQuestion",
     "FreeformQuestion",
-    "create_question_from_dict"
+    "create_question_from_dict",
+    "QuizManager"
 ]
