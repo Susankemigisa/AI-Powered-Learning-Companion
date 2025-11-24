@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info
+.coverage
+.pytest_cache
+
+# Virtual Environment
+.venv
+venv/
+
+# Environment variables
+.env
+
+# Data files (we'll still commit sample data)
+# data/*.json  # Uncomment if you don't want to track data
+
+# mypy
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Results
+results.txt
