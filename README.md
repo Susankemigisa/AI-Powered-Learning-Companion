@@ -367,8 +367,8 @@ MIT License - feel free to use, modify, and distribute!
 
 ## 📧 Contact & Support
 
-- **Issues:** [GitHub Issues](your-repo-url/issues)
-- **Discussions:** [GitHub Discussions](your-repo-url/discussions)
+- **Issues:** [GitHub Issues](https://github.com/TuringCollegeSubmissions/ksusan-SAE.3.5/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/TuringCollegeSubmissions/ksusan-SAE.3.5/discussions)
 - **Email:** kemigisa32@gmail.com
 
 ---
