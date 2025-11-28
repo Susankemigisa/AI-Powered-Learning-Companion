@@ -23,5 +23,4 @@ venv/
 .idea/
 .DS_Store
 
-# Results
-results.txt
+ksusan-SAE.3.5/
