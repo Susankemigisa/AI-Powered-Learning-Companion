@@ -1,0 +1,132 @@
+{
+  "questions": [
+    {
+      "id": "83e4ebe9-d093-4d8e-8d6e-159dc1b948ab",
+      "type": "mcq",
+      "question_text": "What event is widely considered to have triggered the start of World War II?",
+      "correct_answer": "The invasion of Poland",
+      "topic": "World War 11",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 2,
+      "times_shown_test": 1,
+      "times_correct": 2,
+      "times_incorrect": 1,
+      "created_at": "2025-11-27T09:14:10.156919",
+      "options": [
+        "The signing of the Treaty of Versailles",
+        "The invasion of Poland",
+        "The attack on Pearl Harbor",
+        "The bombing of Hiroshima"
+      ]
+    },
+    {
+      "id": "0037bcbb-b4fd-4d9d-8eb2-862bedc8a4d0",
+      "type": "mcq",
+      "question_text": "Which countries were part of the Axis Powers during World War II?",
+      "correct_answer": "Germany, Italy, Japan",
+      "topic": "World War 11",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 2,
+      "times_shown_test": 1,
+      "times_correct": 3,
+      "times_incorrect": 0,
+      "created_at": "2025-11-27T09:14:10.156954",
+      "options": [
+        "USA, UK, France",
+        "Germany, Italy, Japan",
+        "Soviet Union, China, USA",
+        "Canada, Australia, India"
+      ]
+    },
+    {
+      "id": "3440d19d-6538-46fc-b19c-ba1aceec8a0d",
+      "type": "freeform",
+      "question_text": "Explain the significance of the Battle of Stalingrad in World War II.",
+      "correct_answer": "The Battle of Stalingrad, fought from 1942 to 1943, was a turning point in World War II. It marked the first major defeat of the German army and halted their advance into the Soviet Union. The battle showcased the resilience of Soviet forces and resulted in significant German casualties, shifting the momentum of the war in favor of the Allies.",
+      "topic": "World War 11",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 3,
+      "times_shown_test": 1,
+      "times_correct": 0,
+      "times_incorrect": 4,
+      "created_at": "2025-11-27T09:14:10.156965"
+    },
+    {
+      "id": "46f0e482-2505-4051-819c-622a2fbbbceb",
+      "type": "freeform",
+      "question_text": "Discuss the impact of World War II on global geopolitics in the post-war era.",
+      "correct_answer": "World War II had a profound impact on global geopolitics, leading to the emergence of the United States and the Soviet Union as superpowers and the beginning of the Cold War. The war resulted in the establishment of the United Nations, aimed at fostering international cooperation and preventing future conflicts. Additionally, the decolonization movement gained momentum as many nations sought independence from colonial powers weakened by the war.",
+      "topic": "World War 11",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 1,
+      "times_shown_test": 1,
+      "times_correct": 0,
+      "times_incorrect": 2,
+      "created_at": "2025-11-27T09:14:10.156972"
+    },
+    {
+      "id": "0eb17398-9053-4ecb-bc13-4da81b32e994",
+      "type": "mcq",
+      "question_text": "Which sport is known as 'the beautiful game'?",
+      "correct_answer": "Soccer",
+      "topic": "sports",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-11-27T09:20:53.659691",
+      "options": [
+        "Basketball",
+        "Soccer",
+        "Baseball",
+        "Rugby"
+      ]
+    },
+    {
+      "id": "def059c0-bf85-4501-b7f3-bc33c1058d6f",
+      "type": "mcq",
+      "question_text": "In which year were the first modern Olympic Games held?",
+      "correct_answer": "1896",
+      "topic": "sports",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-11-27T09:20:53.659712",
+      "options": [
+        "1896",
+        "1900",
+        "1924",
+        "1936"
+      ]
+    },
+    {
+      "id": "71b3f7e6-d390-4edf-8873-ee4412ce49d1",
+      "type": "mcq",
+      "question_text": "What is the maximum number of players allowed on a standard soccer team on the field at one time?",
+      "correct_answer": "11",
+      "topic": "sports",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-11-27T09:20:53.659725",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  ]
+}
