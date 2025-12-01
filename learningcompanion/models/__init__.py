@@ -7,12 +7,7 @@ This module provides the core question classes:
 - create_question_from_dict: Factory function for creating questions
 """
 
-from .question import (
-    Question,
-    MCQQuestion,
-    FreeformQuestion,
-    create_question_from_dict
-)
+from .question import FreeformQuestion, MCQQuestion, Question, create_question_from_dict
 from .quiz_manager import QuizManager
 
 __all__ = [
@@ -20,5 +15,5 @@ __all__ = [
     "MCQQuestion",
     "FreeformQuestion",
     "create_question_from_dict",
-    "QuizManager"
+    "QuizManager",
 ]

@@ -3,8 +3,8 @@
 WARNING: This will use your API credits!
 """
 
-from learningcompanion.services import LLMClient
 from learningcompanion.models import FreeformQuestion
+from learningcompanion.services import LLMClient
 
 print("=" * 60)
 print("MANUAL TEST: LLMClient with Real OpenAI API")
@@ -34,15 +34,10 @@ topic = "Python Lists"
 print(f"   Topic: {topic}")
 
 try:
-    questions = client.generate_questions(
-        topic=topic,
-        num_questions=3,
-        num_mcq=2,
-        num_freeform=1
-    )
-    
+    questions = client.generate_questions(topic=topic, num_questions=3, num_mcq=2, num_freeform=1)
+
     print(f"\n✅ Generated {len(questions)} questions:\n")
-    
+
     for i, q in enumerate(questions, 1):
         print(f"   Question {i} ({q.get_type().upper()}):")
         print(f"   Q: {q.question_text}")
@@ -61,7 +56,7 @@ print("\n4. Testing freeform answer evaluation...")
 test_question = FreeformQuestion(
     question_text="What is a Python list?",
     correct_answer="A list is a mutable, ordered collection of items in Python.",
-    topic="Python"
+    topic="Python",
 )
 
 # Test correct answer

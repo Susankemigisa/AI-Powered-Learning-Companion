@@ -1,6 +1,6 @@
 """Manual test for QuizManager."""
 
-from learningcompanion.models import QuizManager, MCQQuestion, FreeformQuestion
+from learningcompanion.models import FreeformQuestion, MCQQuestion, QuizManager
 
 # Create manager
 print("Creating QuizManager...")
@@ -12,20 +12,20 @@ q1 = MCQQuestion(
     question_text="What is the capital of France?",
     correct_answer="Paris",
     options=["London", "Paris", "Berlin", "Madrid"],
-    topic="Geography"
+    topic="Geography",
 )
 
 q2 = FreeformQuestion(
     question_text="Explain what a variable is in programming.",
     correct_answer="A variable is a container that stores data values.",
-    topic="Programming Basics"
+    topic="Programming Basics",
 )
 
 q3 = MCQQuestion(
     question_text="What is 2 + 2?",
     correct_answer="4",
     options=["2", "3", "4", "5"],
-    topic="Mathematics"
+    topic="Mathematics",
 )
 
 manager.add_questions([q1, q2, q3])
@@ -58,4 +58,4 @@ manager.save_questions()
 print(f"\nActive questions now: {manager.get_active_question_count()}")
 
 print("\n✅ Manual test complete!")
-print(f"Check the file: data/test_questions.json")
+print("Check the file: data/test_questions.json")

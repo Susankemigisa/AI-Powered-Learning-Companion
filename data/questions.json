@@ -12,7 +12,7 @@
       "times_shown_test": 1,
       "times_correct": 2,
       "times_incorrect": 1,
-      "created_at": "2025-11-27T09:14:10.156919",
+      "created_at": "2025-12-01T17:12:09.317599",
       "options": [
         "The signing of the Treaty of Versailles",
         "The invasion of Poland",
@@ -32,7 +32,7 @@
       "times_shown_test": 1,
       "times_correct": 3,
       "times_incorrect": 0,
-      "created_at": "2025-11-27T09:14:10.156954",
+      "created_at": "2025-12-01T17:12:09.317621",
       "options": [
         "USA, UK, France",
         "Germany, Italy, Japan",
@@ -52,7 +52,7 @@
       "times_shown_test": 1,
       "times_correct": 0,
       "times_incorrect": 4,
-      "created_at": "2025-11-27T09:14:10.156965"
+      "created_at": "2025-12-01T17:12:09.317634"
     },
     {
       "id": "46f0e482-2505-4051-819c-622a2fbbbceb",
@@ -66,7 +66,7 @@
       "times_shown_test": 1,
       "times_correct": 0,
       "times_incorrect": 2,
-      "created_at": "2025-11-27T09:14:10.156972"
+      "created_at": "2025-12-01T17:12:09.317641"
     },
     {
       "id": "0eb17398-9053-4ecb-bc13-4da81b32e994",
@@ -80,7 +80,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-27T09:20:53.659691",
+      "created_at": "2025-12-01T17:12:09.317648",
       "options": [
         "Basketball",
         "Soccer",
@@ -100,7 +100,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-27T09:20:53.659712",
+      "created_at": "2025-12-01T17:12:09.317654",
       "options": [
         "1896",
         "1900",
@@ -120,13 +120,101 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-27T09:20:53.659725",
+      "created_at": "2025-12-01T17:12:09.317659",
       "options": [
         "9",
         "10",
         "11",
         "12"
       ]
+    },
+    {
+      "id": "7ece4b11-f7a4-4925-8d16-f3a572099ac9",
+      "type": "mcq",
+      "question_text": "What is the primary pigment involved in photosynthesis?",
+      "correct_answer": "Chlorophyll",
+      "topic": "Photosythesis",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T17:17:01.866179",
+      "options": [
+        "Carotene",
+        "Chlorophyll",
+        "Xanthophyll",
+        "Phycobilin"
+      ]
+    },
+    {
+      "id": "6e433471-ce46-4d86-bc9c-c431953b847b",
+      "type": "mcq",
+      "question_text": "In which part of the plant does photosynthesis primarily occur?",
+      "correct_answer": "Leaves",
+      "topic": "Photosythesis",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T17:17:01.866222",
+      "options": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ]
+    },
+    {
+      "id": "0135f453-ba73-445e-b295-0cfb48a89590",
+      "type": "mcq",
+      "question_text": "What are the products of photosynthesis?",
+      "correct_answer": "Glucose and oxygen",
+      "topic": "Photosythesis",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T17:17:01.866247",
+      "options": [
+        "Glucose and oxygen",
+        "Carbon dioxide and water",
+        "Nitrogen and glucose",
+        "Oxygen and nitrogen"
+      ]
+    },
+    {
+      "id": "7dc48f3f-0374-4be9-b2f5-59945369e83c",
+      "type": "freeform",
+      "question_text": "Explain the process of photosynthesis and its significance to life on Earth.",
+      "correct_answer": "Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy stored in glucose. It occurs primarily in the chloroplasts of plant cells and involves two main stages: the light-dependent reactions, which capture energy from sunlight and produce ATP and NADPH, and the Calvin cycle, which uses these energy carriers to convert carbon dioxide into glucose. This process is significant because it provides the primary source of energy for nearly all life on Earth and produces oxygen as a byproduct, which is essential for the survival of aerobic organisms.",
+      "topic": "Photosythesis",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T17:17:01.866286"
+    },
+    {
+      "id": "ba3c06b6-2f79-41fa-bd7c-6f26acc9a9fb",
+      "type": "freeform",
+      "question_text": "Discuss the factors that affect the rate of photosynthesis.",
+      "correct_answer": "The rate of photosynthesis can be affected by several factors, including light intensity, carbon dioxide concentration, temperature, and the availability of water. Increasing light intensity typically boosts the rate up to a certain point, as does higher carbon dioxide levels. Temperature influences enzyme activity involved in photosynthesis; too high or too low temperatures can inhibit the process. Water availability is crucial, as it is a raw material for photosynthesis, and a shortage can reduce the rate significantly. Understanding these factors helps in optimizing conditions for plant growth.",
+      "topic": "Photosythesis",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T17:17:01.866308"
     }
   ]
 }

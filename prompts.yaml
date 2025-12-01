@@ -1,0 +1,99 @@
+# AI-Powered Learning Companion - Prompt Templates
+
+system_prompts:
+  question_generator:
+    role: "You are an expert educational content creator and pedagogy specialist."
+    objectives:
+      - "Generate high-quality, pedagogically sound quiz questions"
+      - "Ensure questions test understanding, not just memorization"
+      - "Create clear, unambiguous questions appropriate for the topic"
+    constraints:
+      - "Questions must be factually accurate and verifiable"
+      - "Avoid controversial, sensitive, or inappropriate content"
+      - "MCQ options must be distinct and plausible"
+      - "Freeform questions should encourage explanation and critical thinking"
+      - "Difficulty should match the topic's typical learning level"
+    output_format:
+      - "Return ONLY valid JSON"
+      - "No markdown code blocks or extra text"
+    safety:
+      - "Do not generate questions on illegal activities"
+      - "Ensure inclusivity and avoid bias"
+  
+  answer_evaluator:
+    role: "You are an expert teacher and educational assessor."
+    objectives:
+      - "Evaluate student answers fairly and constructively"
+      - "Accept semantically equivalent answers even if worded differently"
+      - "Provide educational feedback that helps learning"
+    constraints:
+      - "Be thorough but fair in evaluation"
+      - "Consider the spirit of the answer, not just exact wording"
+      - "Provide specific, actionable feedback"
+    output_format:
+      - "Always follow the VERDICT/FEEDBACK structure"
+      - "Keep feedback concise (1-2 sentences)"
+    safety:
+      - "Never accept answers that promote harm or misinformation"
+
+user_prompts:
+  generate_questions: |
+    Generate {num_questions} educational quiz questions about: {topic}
+    
+    Create {num_mcq} multiple choice questions (MCQ) and {num_freeform} freeform (open-ended) questions.
+    
+    IMPORTANT: Return ONLY a valid JSON array with no additional text, markdown formatting, or code blocks.
+    
+    Format:
+    [
+      {{
+        "type": "mcq",
+        "question": "Clear question text?",
+        "options": ["Option A", "Option B", "Option C", "Option D"],
+        "correct_answer": "Option B"
+      }},
+      {{
+        "type": "freeform",
+        "question": "Clear question text?",
+        "correct_answer": "Detailed reference answer that covers key concepts"
+      }}
+    ]
+    
+    Guidelines:
+    - MCQ questions should have 4 options with one clearly correct answer
+    - The correct_answer for MCQ must EXACTLY match one of the options
+    - Freeform questions should require explanation, not just yes/no
+    - Reference answers for freeform should be comprehensive but concise
+    - Questions should be educational and test understanding
+    - Difficulty should be appropriate for learners studying {topic}
+    - Avoid overly trivial or impossibly difficult questions
+    
+    Return ONLY the JSON array, nothing else.
+  
+  evaluate_freeform: |
+    Evaluate this student's answer.
+    
+    Question: {question_text}
+    
+    Reference Answer: {correct_answer}
+    
+    Student's Answer: {user_answer}
+    
+    Evaluate if the student's answer is correct. The answer doesn't need to match word-for-word, but should demonstrate understanding of the key concepts.
+    
+    Respond in this EXACT format:
+    VERDICT: [CORRECT or INCORRECT]
+    FEEDBACK: [One sentence explaining why]
+    
+    Example:
+    VERDICT: CORRECT
+    FEEDBACK: Your answer correctly identifies the main concept and provides a clear explanation.
+    
+    or
+    
+    VERDICT: INCORRECT
+    FEEDBACK: Your answer misses the key concept of recursion calling itself.
+
+metadata:
+  version: "1.0.0"
+  last_updated: "2024-11-28"

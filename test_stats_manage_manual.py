@@ -4,8 +4,8 @@ Manual test for Statistics Viewer and Manage Mode.
 This script lets you interactively test the stats and management features.
 """
 
-from learningcompanion.models import QuizManager, MCQQuestion, FreeformQuestion
-from learningcompanion.modes import StatisticsViewer, ManageMode
+from learningcompanion.models import FreeformQuestion, MCQQuestion, QuizManager
+from learningcompanion.modes import ManageMode, StatisticsViewer
 
 print("=" * 60)
 print("🧪 MANUAL TEST: Statistics & Management")
@@ -18,51 +18,51 @@ quiz_manager = QuizManager(data_file="data/test_questions.json")
 # Add some test questions if database is empty
 if len(quiz_manager) == 0:
     print("\n2. Adding sample questions for testing...")
-    
+
     sample_questions = [
         MCQQuestion(
             question_text="What is the capital of France?",
             correct_answer="Paris",
             options=["London", "Paris", "Berlin", "Madrid"],
-            topic="Geography"
+            topic="Geography",
         ),
         MCQQuestion(
             question_text="What is 2 + 2?",
             correct_answer="4",
             options=["2", "3", "4", "5"],
-            topic="Mathematics"
+            topic="Mathematics",
         ),
         FreeformQuestion(
             question_text="Explain what a variable is in programming.",
             correct_answer="A variable is a container that stores data values.",
-            topic="Programming"
+            topic="Programming",
         ),
         FreeformQuestion(
             question_text="What is photosynthesis?",
             correct_answer="The process by which plants convert light energy into chemical energy.",
-            topic="Biology"
-        )
+            topic="Biology",
+        ),
     ]
-    
+
     # Add some statistics to make it interesting
     sample_questions[0].update_statistics(correct=True, mode="practice")
     sample_questions[0].update_statistics(correct=True, mode="practice")
     sample_questions[0].update_statistics(correct=False, mode="practice")
-    
+
     sample_questions[1].update_statistics(correct=True, mode="test")
     sample_questions[1].update_statistics(correct=True, mode="test")
     sample_questions[1].update_statistics(correct=True, mode="test")
     sample_questions[1].update_statistics(correct=False, mode="test")
-    
+
     sample_questions[2].update_statistics(correct=False, mode="practice")
     sample_questions[2].update_statistics(correct=False, mode="practice")
-    
+
     # Disable one question
     sample_questions[3].enabled = False
-    
+
     quiz_manager.add_questions(sample_questions)
     quiz_manager.save_questions()
-    
+
     print(f"✅ Added {len(sample_questions)} sample questions")
 
 print(f"\n📊 Current database: {len(quiz_manager)} questions")
@@ -88,7 +88,7 @@ elif choice == "3":
     input("Press Enter to start Statistics Viewer...")
     viewer = StatisticsViewer(quiz_manager)
     viewer.run()
-    
+
     print("\n🔧 Testing Manage Mode next...\n")
     input("Press Enter to start Manage Mode...")
     manage = ManageMode(quiz_manager)

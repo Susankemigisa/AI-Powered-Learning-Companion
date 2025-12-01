@@ -86,6 +86,73 @@ An intelligent learning system that uses OpenAI's GPT to generate questions, eva
    ```bash
    python main.py
    ```
+## 🔐 Environment Setup
+
+### Step 1: Create `.env` File
+
+In the project root directory, create a file named `.env`:
+```bash
+# Windows Command Prompt
+type nul > .env
+
+# Windows PowerShell  
+New-Item .env
+
+# Mac/Linux
+touch .env
+```
+
+### Step 2: Add Your OpenAI API Key
+
+Open `.env` in any text editor and add:
+```env
+# OpenAI Configuration (REQUIRED)
+OPENAI_API_KEY=sk-your-actual-api-key-here
+
+# Optional: Specify model (default: gpt-4o-mini)
+# OPENAI_MODEL=gpt-4o-mini
+```
+
+### Step 3: Get an OpenAI API Key
+
+1. Go to https://platform.openai.com/api-keys
+2. Sign in or create an account
+3. Click **"Create new secret key"**
+4. Give it a name (e.g., "Learning Companion")
+5. Copy the key (starts with `sk-proj-` or `sk-`)
+6. Paste into your `.env` file
+
+⚠️ **SECURITY WARNING:**
+- Never share your API key
+- Never commit `.env` to git (already in `.gitignore`)
+- Treat it like a password
+
+### Step 4: Verify Setup
+
+Test that your API key is loaded correctly:
+```bash
+# Using Poetry
+poetry run python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✅ API key loaded!' if os.getenv('OPENAI_API_KEY') else '❌ API key missing!')"
+
+# Using pip
+python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✅ API key loaded!' if os.getenv('OPENAI_API_KEY') else '❌ API key missing!')"
+```
+
+### Environment Variables Reference
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `OPENAI_API_KEY` | ✅ **Yes** | None | Your OpenAI API key for AI features |
+| `OPENAI_MODEL` | ❌ No | `gpt-4o-mini` | Model to use (gpt-4o-mini is recommended for cost) |
+
+### Cost Estimation
+
+Using `gpt-4o-mini`:
+- Generating 5 questions: ~$0.001-0.002
+- Practice session (10 questions): ~$0.01-0.02
+- Test (20 questions): ~$0.02-0.04
+
+**Tip:** Monitor your usage at https://platform.openai.com/usage
 
 ---
 

@@ -4,9 +4,9 @@ __version__ = "0.1.0"
 __author__ = "Kemigisa Suzan"
 
 # Import commonly used classes
-from .models import Question, MCQQuestion, FreeformQuestion, QuizManager
-from .services import LLMClient
+from .models import FreeformQuestion, MCQQuestion, Question, QuizManager
 from .modes import GenerateMode
+from .services import LLMClient
 
 __all__ = [
     "Question",
@@ -14,5 +14,5 @@ __all__ = [
     "FreeformQuestion",
     "QuizManager",
     "LLMClient",
-    "GenerateMode"
+    "GenerateMode",
 ]

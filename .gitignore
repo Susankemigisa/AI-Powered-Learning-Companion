@@ -24,3 +24,18 @@ venv/
 .DS_Store
 
 ksusan-SAE.3.5/
+
+Add new entries:
+```
+# Logs
+logs/
+*.log
+
+# Poetry
+poetry.lock
+
+# Ruff cache
+.ruff_cache/
+```
+
+---

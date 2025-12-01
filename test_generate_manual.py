@@ -6,8 +6,8 @@ You'll be able to generate real questions and see the full workflow.
 """
 
 from learningcompanion.models import QuizManager
-from learningcompanion.services import LLMClient
 from learningcompanion.modes.generate_mode import GenerateMode
+from learningcompanion.services import LLMClient
 
 print("=" * 60)
 print("🧪 MANUAL TEST: Generate Questions Mode")
