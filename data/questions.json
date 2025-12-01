@@ -12,7 +12,7 @@
       "times_shown_test": 1,
       "times_correct": 2,
       "times_incorrect": 1,
-      "created_at": "2025-12-01T17:12:09.317599",
+      "created_at": "2025-12-02T00:43:46.457532",
       "options": [
         "The signing of the Treaty of Versailles",
         "The invasion of Poland",
@@ -32,7 +32,7 @@
       "times_shown_test": 1,
       "times_correct": 3,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:12:09.317621",
+      "created_at": "2025-12-02T00:43:46.457565",
       "options": [
         "USA, UK, France",
         "Germany, Italy, Japan",
@@ -52,7 +52,7 @@
       "times_shown_test": 1,
       "times_correct": 0,
       "times_incorrect": 4,
-      "created_at": "2025-12-01T17:12:09.317634"
+      "created_at": "2025-12-02T00:43:46.457576"
     },
     {
       "id": "46f0e482-2505-4051-819c-622a2fbbbceb",
@@ -66,7 +66,7 @@
       "times_shown_test": 1,
       "times_correct": 0,
       "times_incorrect": 2,
-      "created_at": "2025-12-01T17:12:09.317641"
+      "created_at": "2025-12-02T00:43:46.457582"
     },
     {
       "id": "0eb17398-9053-4ecb-bc13-4da81b32e994",
@@ -80,7 +80,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:12:09.317648",
+      "created_at": "2025-12-02T00:43:46.457589",
       "options": [
         "Basketball",
         "Soccer",
@@ -100,7 +100,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:12:09.317654",
+      "created_at": "2025-12-02T00:43:46.457594",
       "options": [
         "1896",
         "1900",
@@ -120,7 +120,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:12:09.317659",
+      "created_at": "2025-12-02T00:43:46.457598",
       "options": [
         "9",
         "10",
@@ -140,7 +140,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:17:01.866179",
+      "created_at": "2025-12-02T00:43:46.457602",
       "options": [
         "Carotene",
         "Chlorophyll",
@@ -160,7 +160,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:17:01.866222",
+      "created_at": "2025-12-02T00:43:46.457606",
       "options": [
         "Roots",
         "Stems",
@@ -180,7 +180,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:17:01.866247",
+      "created_at": "2025-12-02T00:43:46.457610",
       "options": [
         "Glucose and oxygen",
         "Carbon dioxide and water",
@@ -200,7 +200,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:17:01.866286"
+      "created_at": "2025-12-02T00:43:46.457614"
     },
     {
       "id": "ba3c06b6-2f79-41fa-bd7c-6f26acc9a9fb",
@@ -214,7 +214,35 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-12-01T17:17:01.866308"
+      "created_at": "2025-12-02T00:43:46.457618"
+    },
+    {
+      "id": "d0b70683-9ccf-4e32-8358-e239e24a45ac",
+      "type": "freeform",
+      "question_text": "Explain how JavaScript handles asynchronous operations. Include examples of callbacks, promises, and async/await.",
+      "correct_answer": "JavaScript handles asynchronous operations primarily through callbacks, promises, and the async/await syntax. Callbacks are functions passed as arguments to other functions, executed after a task completes, but can lead to 'callback hell'. Promises represent a value that may be available now or in the future, allowing for chaining with .then() and .catch() for handling success and errors. The async/await syntax, introduced in ES2017, allows developers to write asynchronous code that looks synchronous, making it easier to read and maintain. For example, an async function can await a promise, pausing execution until the promise resolves.",
+      "topic": "Javascript",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-02T00:44:23.718677"
+    },
+    {
+      "id": "b56a3637-4c0e-4221-b18e-8373daa57af6",
+      "type": "freeform",
+      "question_text": "Describe the concept of closures in JavaScript and provide an example of their use.",
+      "correct_answer": "Closures in JavaScript are functions that have access to their outer function's scope even after the outer function has returned. This allows for data encapsulation and the creation of private variables. An example is when an outer function returns an inner function that uses variables from the outer function. For instance, a function that creates a counter can return an inner function that increments and logs the counter variable, preserving its state between calls.",
+      "topic": "Javascript",
+      "source": "llm",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-02T00:44:23.718686"
     }
   ]
 }

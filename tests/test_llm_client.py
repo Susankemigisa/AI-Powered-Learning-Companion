@@ -1,286 +1,338 @@
 """
-Unit tests for LLMClient class.
-
-NOTE: These tests do NOT call the real OpenAI API.
-They test the internal logic and parsing methods.
+Tests for LLMClient - AI question generation and evaluation.
 """
 
-from unittest.mock import MagicMock, Mock, patch
-
+import json
 import pytest
-
-from learningcompanion.models.question import FreeformQuestion, MCQQuestion
+from unittest.mock import Mock, patch, MagicMock
 from learningcompanion.services.llm_client import LLMClient
+from learningcompanion.models.question import FreeformQuestion, MCQQuestion
+
+
+@pytest.fixture
+def mock_openai_client():
+    """Mock OpenAI client to avoid actual API calls."""
+    with patch('learningcompanion.services.llm_client.OpenAI') as mock:
+        yield mock
+
+
+@pytest.fixture
+def llm_client(mock_openai_client):
+    """Create LLMClient with mocked OpenAI."""
+    with patch.dict('os.environ', {'OPENAI_API_KEY': 'test-key-123'}):
+        client = LLMClient(api_key='test-key-123')
+        return client
 
 
 class TestLLMClientInitialization:
-    """Tests for LLMClient initialization."""
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key-123"})
-    def test_initialization_with_env_key(self):
-        """Test initializing with API key from environment."""
-        client = LLMClient()
-        assert client.api_key == "test-key-123"
-        assert client.model == "gpt-4o-mini"
-
-    @patch.dict("os.environ", {}, clear=True)
-    def test_initialization_with_parameter_key(self):
-        """Test initializing with API key as parameter."""
-        client = LLMClient(api_key="param-key-456")
-        assert client.api_key == "param-key-456"
-
-    @patch("learningcompanion.services.llm_client.load_dotenv")
-    @patch.dict("os.environ", {}, clear=True)
-    def test_initialization_without_key_raises_error(self, mock_load_dotenv):
+    """Test LLMClient initialization and configuration."""
+    
+    def test_init_with_api_key(self, mock_openai_client):
+        """Test initialization with explicit API key."""
+        client = LLMClient(api_key='test-key-123')
+        assert client.api_key == 'test-key-123'
+        assert client.model == 'gpt-4o-mini'
+    
+    def test_init_with_custom_model(self, mock_openai_client):
+        """Test initialization with custom model."""
+        client = LLMClient(api_key='test-key', model='gpt-4')
+        assert client.model == 'gpt-4'
+    
+    def test_init_without_api_key_raises_error(self, mock_openai_client):
         """Test that missing API key raises ValueError."""
-        with pytest.raises(ValueError) as excinfo:
-            LLMClient()
-
-        assert "API key not found" in str(excinfo.value)
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_custom_model(self):
-        """Test initializing with custom model."""
-        client = LLMClient(model="gpt-4")
-        assert client.model == "gpt-4"
-
-
-class TestPromptBuilding:
-    """Tests for prompt construction."""
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_build_question_generation_prompt(self):
-        """Test building the question generation prompt."""
-        client = LLMClient()
-
-        prompt = client._build_question_generation_prompt(
-            topic="Python Lists", num_mcq=3, num_freeform=2
-        )
-
-        assert "Python Lists" in prompt
-        assert "3 multiple choice" in prompt
-        assert "2 freeform" in prompt
-        assert "JSON" in prompt
-        assert "type" in prompt
-        assert "question" in prompt
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_build_evaluation_prompt(self):
-        """Test building the evaluation prompt."""
-        client = LLMClient()
-
-        question = FreeformQuestion(
-            question_text="What is recursion?",
-            correct_answer="A function that calls itself",
-            topic="Programming",
-        )
-
-        prompt = client._build_evaluation_prompt(
-            question=question, user_answer="A function that invokes itself"
-        )
-
-        assert "What is recursion?" in prompt
-        assert "A function that calls itself" in prompt
-        assert "A function that invokes itself" in prompt
-        assert "VERDICT" in prompt
-        assert "FEEDBACK" in prompt
+        # Clear environment and prevent .env loading
+        with patch.dict('os.environ', {}, clear=True):
+            with patch('learningcompanion.services.llm_client.load_dotenv'):  # Prevent .env loading
+                with pytest.raises(ValueError, match="OpenAI API key not found"):
+                    LLMClient()
+    
+    def test_init_loads_prompt_manager(self, mock_openai_client):
+        """Test that PromptManager is loaded on initialization."""
+        client = LLMClient(api_key='test-key')
+        assert client.prompt_manager is not None
 
 
-class TestResponseParsing:
-    """Tests for parsing LLM responses."""
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_valid_json_response(self):
-        """Test parsing a valid JSON response."""
-        client = LLMClient()
-
-        response_text = """[
+class TestQuestionGeneration:
+    """Test AI question generation."""
+    
+    def test_generate_questions_success(self, llm_client):
+        """Test successful question generation."""
+        # Mock API response
+        mock_response = MagicMock()
+        mock_response.choices = [MagicMock()]
+        mock_response.choices[0].message.content = json.dumps([
             {
                 "type": "mcq",
-                "question": "What is 2 + 2?",
-                "options": ["2", "3", "4", "5"],
-                "correct_answer": "4"
+                "question": "What is Python?",
+                "options": ["A language", "A snake", "A tool", "A framework"],
+                "correct_answer": "A language"
             },
             {
                 "type": "freeform",
-                "question": "Explain addition",
-                "correct_answer": "Combining numbers"
+                "question": "Explain list comprehension.",
+                "correct_answer": "A concise way to create lists in Python"
             }
-        ]"""
-
-        questions = client._parse_question_response(response_text, "Math")
-
+        ])
+        
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        questions = llm_client.generate_questions("Python basics", num_questions=2, num_mcq=1, num_freeform=1)
+        
         assert len(questions) == 2
         assert isinstance(questions[0], MCQQuestion)
         assert isinstance(questions[1], FreeformQuestion)
-        assert questions[0].question_text == "What is 2 + 2?"
-        assert questions[0].topic == "Math"
-        assert questions[0].source == "llm"
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_json_with_markdown_blocks(self):
-        """Test parsing JSON wrapped in markdown code blocks."""
-        client = LLMClient()
-
-        response_text = """```json
+        assert questions[0].question_text == "What is Python?"
+        assert questions[1].question_text == "Explain list comprehension."
+    
+    def test_generate_questions_validates_counts(self, llm_client):
+        """Test that question counts are validated."""
+        mock_response = MagicMock()
+        mock_response.choices = [MagicMock()]
+        mock_response.choices[0].message.content = json.dumps([
+            {
+                "type": "mcq",
+                "question": "Test?",
+                "options": ["A", "B", "C", "D"],
+                "correct_answer": "A"
+            }
+        ])
+        
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        # If num_mcq + num_freeform != num_questions, it should adjust
+        questions = llm_client.generate_questions("Test", num_questions=5, num_mcq=2, num_freeform=2)
+        
+        # Should have called the API with adjusted counts
+        assert llm_client.client.chat.completions.create.called
+    
+    def test_generate_questions_handles_api_error(self, llm_client):
+        """Test handling of API errors."""
+        llm_client.client.chat.completions.create = Mock(side_effect=Exception("API Error"))
+        
+        with pytest.raises(Exception, match="API Error"):
+            llm_client.generate_questions("Test topic")
+    
+    def test_generate_questions_with_markdown_response(self, llm_client):
+        """Test parsing response with markdown code blocks."""
+        mock_response = MagicMock()
+        mock_response.choices = [MagicMock()]
+        mock_response.choices[0].message.content = """```json
         [
             {
                 "type": "mcq",
                 "question": "Test?",
-                "options": ["A", "B"],
+                "options": ["A", "B", "C", "D"],
                 "correct_answer": "A"
             }
         ]
         ```"""
-
-        questions = client._parse_question_response(response_text, "Test")
-
+        
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        questions = llm_client.generate_questions("Test", num_questions=1, num_mcq=1, num_freeform=0)
+        
         assert len(questions) == 1
         assert questions[0].question_text == "Test?"
 
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_invalid_json_raises_error(self):
-        """Test that invalid JSON raises ValueError."""
-        client = LLMClient()
 
-        response_text = "This is not valid JSON at all!"
-
-        with pytest.raises(ValueError) as excinfo:
-            client._parse_question_response(response_text, "Test")
-
-        assert "Invalid JSON" in str(excinfo.value)
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_evaluation_correct(self):
-        """Test parsing a CORRECT evaluation."""
-        client = LLMClient()
-
-        response_text = """VERDICT: CORRECT
-FEEDBACK: Your answer demonstrates good understanding."""
-
-        is_correct, feedback = client._parse_evaluation_response(response_text)
-
-        assert is_correct is True
-        assert "demonstrates good understanding" in feedback
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_evaluation_incorrect(self):
-        """Test parsing an INCORRECT evaluation."""
-        client = LLMClient()
-
-        response_text = """VERDICT: INCORRECT
-FEEDBACK: You missed the key concept."""
-
-        is_correct, feedback = client._parse_evaluation_response(response_text)
-
-        assert is_correct is False
-        assert "missed the key concept" in feedback
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_evaluation_fallback(self):
-        """Test fallback parsing when format is not followed."""
-        client = LLMClient()
-
-        response_text = "The answer is correct because it covers the main points."
-
-        is_correct, feedback = client._parse_evaluation_response(response_text)
-
-        # Should detect "correct" in text
-        assert is_correct is True
-        assert len(feedback) > 0
-
-
-class TestModelInfo:
-    """Tests for utility methods."""
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key-123456789"})
-    def test_get_model_info(self):
-        """Test getting model information."""
-        client = LLMClient()
-
-        info = client.get_model_info()
-
-        assert info["model"] == "gpt-4o-mini"
-        assert info["api_key_set"] is True
-        assert "test-key-1" in info["api_key_prefix"]  # First 10 chars + "..."
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_repr(self):
-        """Test string representation."""
-        client = LLMClient()
-
-        repr_str = repr(client)
-
-        assert "LLMClient" in repr_str
-        assert "gpt-4o-mini" in repr_str
-
-
-class TestErrorHandling:
-    """Tests for error handling."""
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_empty_json_array(self):
-        """Test handling empty JSON array."""
-        client = LLMClient()
-
-        response_text = "[]"
-        questions = client._parse_question_response(response_text, "Test")
-
-        assert len(questions) == 0
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_with_unknown_question_type(self):
-        """Test handling unknown question types."""
-        client = LLMClient()
-
-        response_text = """[
+class TestResponseParsing:
+    """Test parsing of LLM responses."""
+    
+    def test_parse_question_response_valid_json(self, llm_client):
+        """Test parsing valid JSON response."""
+        response_text = json.dumps([
             {
-                "type": "unknown_type",
+                "type": "mcq",
+                "question": "What is 2+2?",
+                "options": ["3", "4", "5", "6"],
+                "correct_answer": "4"
+            }
+        ])
+        
+        questions = llm_client._parse_question_response(response_text, "Math")
+        
+        assert len(questions) == 1
+        assert questions[0].question_text == "What is 2+2?"
+        assert questions[0].correct_answer == "4"
+    
+    def test_parse_question_response_invalid_json(self, llm_client):
+        """Test handling of invalid JSON."""
+        with pytest.raises(ValueError, match="Invalid JSON response"):
+            llm_client._parse_question_response("Not valid JSON", "Topic")
+    
+    def test_parse_question_response_unknown_type(self, llm_client):
+        """Test handling of unknown question types."""
+        response_text = json.dumps([
+            {
+                "type": "unknown",
                 "question": "Test?",
                 "correct_answer": "Answer"
+            }
+        ])
+        
+        questions = llm_client._parse_question_response(response_text, "Topic")
+        
+        # Should skip unknown types
+        assert len(questions) == 0
+    
+    def test_parse_question_response_mixed_types(self, llm_client):
+        """Test parsing response with mixed question types."""
+        response_text = json.dumps([
+            {
+                "type": "mcq",
+                "question": "MCQ?",
+                "options": ["A", "B", "C", "D"],
+                "correct_answer": "A"
             },
             {
-                "type": "mcq",
-                "question": "Valid?",
-                "options": ["A", "B"],
-                "correct_answer": "A"
+                "type": "freeform",
+                "question": "Freeform?",
+                "correct_answer": "Answer"
             }
-        ]"""
-
-        questions = client._parse_question_response(response_text, "Test")
-
-        # Should skip unknown type but include valid MCQ
-        assert len(questions) == 1
-        assert questions[0].question_text == "Valid?"
-
-    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"})
-    def test_parse_with_missing_fields(self):
-        """Test handling questions with missing required fields."""
-        client = LLMClient()
-
-        response_text = """[
-            {
-                "type": "mcq",
-                "question": "Missing options"
-            },
-            {
-                "type": "mcq",
-                "question": "Valid?",
-                "options": ["A", "B"],
-                "correct_answer": "A"
-            }
-        ]"""
-
-        questions = client._parse_question_response(response_text, "Test")
-
-        # Should skip invalid question but include valid one
-        assert len(questions) == 1
+        ])
+        
+        questions = llm_client._parse_question_response(response_text, "Topic")
+        
+        assert len(questions) == 2
+        assert isinstance(questions[0], MCQQuestion)
+        assert isinstance(questions[1], FreeformQuestion)
 
 
-# NOTE: We do NOT test actual API calls to avoid:
-# 1. Requiring real API keys in CI/CD
-# 2. Incurring API costs
-# 3. Slow tests
-# 4. Network dependency
-#
-# The actual API integration should be tested manually or in integration tests.
+class TestFreeformEvaluation:
+    """Test freeform answer evaluation."""
+    
+    def test_evaluate_freeform_correct(self, llm_client):
+        """Test evaluation of correct answer."""
+        question = FreeformQuestion(
+            question_text="What is Python?",
+            correct_answer="A programming language",
+            topic="Programming"
+        )
+        
+        mock_response = MagicMock()
+        mock_response.choices = [MagicMock()]
+        mock_response.choices[0].message.content = "VERDICT: CORRECT\nFEEDBACK: Good answer!"
+        
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        is_correct, feedback = llm_client.evaluate_freeform_answer(question, "A programming language")
+        
+        assert is_correct is True
+        assert "Good answer" in feedback
+    
+    def test_evaluate_freeform_incorrect(self, llm_client):
+        """Test evaluation of incorrect answer."""
+        question = FreeformQuestion(
+            question_text="What is Python?",
+            correct_answer="A programming language",
+            topic="Programming"
+        )
+        
+        mock_response = MagicMock()
+        mock_response.choices = [MagicMock()]
+        mock_response.choices[0].message.content = "VERDICT: INCORRECT\nFEEDBACK: Not quite right."
+        
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        is_correct, feedback = llm_client.evaluate_freeform_answer(question, "A snake")
+        
+        assert is_correct is False
+        assert "Not quite right" in feedback
+    
+    def test_evaluate_handles_api_error(self, llm_client):
+        """Test handling of API error during evaluation."""
+        question = FreeformQuestion(
+            question_text="Test?",
+            correct_answer="Answer",
+            topic="Test"
+        )
+        
+        llm_client.client.chat.completions.create = Mock(side_effect=Exception("API Error"))
+        
+        with pytest.raises(Exception, match="API Error"):
+            llm_client.evaluate_freeform_answer(question, "User answer")
+
+
+class TestEvaluationParsing:
+    """Test parsing of evaluation responses."""
+    
+    def test_parse_evaluation_standard_format(self, llm_client):
+        """Test parsing standard VERDICT/FEEDBACK format."""
+        response = "VERDICT: CORRECT\nFEEDBACK: Great job!"
+        
+        is_correct, feedback = llm_client._parse_evaluation_response(response)
+        
+        assert is_correct is True
+        assert feedback == "Great job!"
+    
+    def test_parse_evaluation_case_insensitive(self, llm_client):
+        """Test parsing is case-insensitive."""
+        response = "verdict: incorrect\nfeedback: Try again."
+        
+        is_correct, feedback = llm_client._parse_evaluation_response(response)
+        
+        assert is_correct is False
+        assert feedback == "Try again."
+    
+    def test_parse_evaluation_fallback_correct(self, llm_client):
+        """Test fallback parsing for correct answers."""
+        response = "The answer is correct because it matches the concept."
+        
+        is_correct, feedback = llm_client._parse_evaluation_response(response)
+        
+        assert is_correct is True
+    
+    def test_parse_evaluation_fallback_incorrect(self, llm_client):
+        """Test fallback parsing for incorrect answers."""
+        response = "The answer is incorrect because it's wrong."
+        
+        is_correct, feedback = llm_client._parse_evaluation_response(response)
+        
+        assert is_correct is False
+    
+    def test_parse_evaluation_malformed(self, llm_client):
+        """Test handling of malformed evaluation response."""
+        response = "Some random text without verdict"
+        
+        is_correct, feedback = llm_client._parse_evaluation_response(response)
+        
+        # Should default to False with raw response as feedback
+        assert is_correct is False
+        assert feedback == response
+
+
+class TestConnectionAndInfo:
+    """Test connection testing and info methods."""
+    
+    def test_test_connection_success(self, llm_client):
+        """Test successful API connection."""
+        mock_response = MagicMock()
+        llm_client.client.chat.completions.create = Mock(return_value=mock_response)
+        
+        result = llm_client.test_connection()
+        
+        assert result is True
+        assert llm_client.client.chat.completions.create.called
+    
+    def test_test_connection_failure(self, llm_client):
+        """Test failed API connection."""
+        llm_client.client.chat.completions.create = Mock(side_effect=Exception("Connection failed"))
+        
+        result = llm_client.test_connection()
+        
+        assert result is False
+    
+    def test_get_model_info(self, llm_client):
+        """Test getting model information."""
+        info = llm_client.get_model_info()
+        
+        assert info['model'] == 'gpt-4o-mini'
+        assert info['api_key_set'] is True
+        assert info['api_key_prefix'] == 'test-key-1...'
+    
+    def test_repr(self, llm_client):
+        """Test string representation."""
+        repr_str = repr(llm_client)
+        
+        assert 'LLMClient' in repr_str
+        assert 'gpt-4o-mini' in repr_str

@@ -12,7 +12,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-24T10:43:45.781925",
+      "created_at": "2025-12-01T23:51:55.138358",
       "options": [
         "London",
         "Paris",
@@ -32,7 +32,7 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-24T10:43:45.781983"
+      "created_at": "2025-12-01T23:51:55.138379"
     },
     {
       "id": "6ba2420a-a245-4799-8720-0481453cfee9",
@@ -46,7 +46,115 @@
       "times_shown_test": 0,
       "times_correct": 0,
       "times_incorrect": 0,
-      "created_at": "2025-11-24T10:43:45.781998",
+      "created_at": "2025-12-01T23:51:55.138391",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "317681fe-d1ad-46c8-b630-ddf466d157ca",
+      "type": "mcq",
+      "question_text": "What is the capital of France?",
+      "correct_answer": "Paris",
+      "topic": "Geography",
+      "source": "manual",
+      "enabled": false,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138401",
+      "options": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Madrid"
+      ]
+    },
+    {
+      "id": "70545399-f876-4e6e-a055-298e3d69823f",
+      "type": "freeform",
+      "question_text": "Explain what a variable is in programming.",
+      "correct_answer": "A variable is a container that stores data values.",
+      "topic": "Programming Basics",
+      "source": "manual",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138410"
+    },
+    {
+      "id": "21b392e0-78a2-44e5-bb4f-e72a7dddf44f",
+      "type": "mcq",
+      "question_text": "What is 2 + 2?",
+      "correct_answer": "4",
+      "topic": "Mathematics",
+      "source": "manual",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138419",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "0a2fe802-5918-474b-b89e-05e75860b6dc",
+      "type": "mcq",
+      "question_text": "What is the capital of France?",
+      "correct_answer": "Paris",
+      "topic": "Geography",
+      "source": "manual",
+      "enabled": false,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138508",
+      "options": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Madrid"
+      ]
+    },
+    {
+      "id": "af3fa5d6-0961-45c7-9660-cdb1aa91a686",
+      "type": "freeform",
+      "question_text": "Explain what a variable is in programming.",
+      "correct_answer": "A variable is a container that stores data values.",
+      "topic": "Programming Basics",
+      "source": "manual",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138528"
+    },
+    {
+      "id": "4f01ad41-bb46-4b3d-b3a0-0fc375ad47a9",
+      "type": "mcq",
+      "question_text": "What is 2 + 2?",
+      "correct_answer": "4",
+      "topic": "Mathematics",
+      "source": "manual",
+      "enabled": true,
+      "times_shown_practice": 0,
+      "times_shown_test": 0,
+      "times_correct": 0,
+      "times_incorrect": 0,
+      "created_at": "2025-12-01T23:51:55.138539",
       "options": [
         "2",
         "3",

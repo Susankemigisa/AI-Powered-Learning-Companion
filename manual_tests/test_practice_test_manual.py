@@ -5,7 +5,7 @@ This tests the core learning features with real AI evaluation.
 """
 
 from learningcompanion.models import FreeformQuestion, MCQQuestion, QuizManager
-from learningcompanion.modes import PracticeMode, TestMode
+from learningcompanion.modes import PracticeMode, QuizTestMode as TestMode
 from learningcompanion.services import LLMClient
 
 print("=" * 60)
